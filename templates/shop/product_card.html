@@ -1,0 +1,38 @@
+<div class="product-card">
+    {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-image">
+    {% else %}
+        <div class="product-image-placeholder">Нет изображения</div>
+    {% endif %}
+    
+    <div class="product-info">
+        <h3><a href="{% url 'product_detail' product.pk %}">{{ product.name }}</a></h3>
+        <p class="price">{{ product.price }} ₽</p>
+        
+        {% if product.reviews_count > 0 %}
+            <div class="rating">
+                <span class="stars">★★★★★</span>
+                <span class="rating-value">{{ product.average_rating }}/5</span>
+                <span class="reviews-count">({{ product.reviews_count }})</span>
+            </div>
+        {% endif %}
+        
+        <p class="stock {% if product.stock > 0 %}in-stock{% else %}out-of-stock{% endif %}">
+            {% if product.stock > 0 %}
+                В наличии
+            {% else %}
+                Нет в наличии
+            {% endif %}
+        </p>
+        
+        <div class="product-actions">
+            {% if product.stock > 0 %}
+                <form method="post" action="{% url 'add_to_cart' product.pk %}" class="add-to-cart-form">
+                    {% csrf_token %}
+                    <input type="hidden" name="quantity" value="1">
+                    <button type="submit" class="btn-add-cart">В корзину</button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
+</div>

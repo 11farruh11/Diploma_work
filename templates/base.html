@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}EStore - Интернет-магазин{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="{% url 'home' %}">EStore</a>
+            </div>
+            
+            <nav class="nav">
+                <ul>
+                    <li><a href="{% url 'home' %}">Главная</a></li>
+                    <li><a href="{% url 'categories' %}">Каталог</a></li>
+                    <li class="search-nav">
+                        <form method="get" action="{% url 'search' %}" class="search-form">
+                            <input type="text" name="q" placeholder="Поиск товаров..." value="{{ query }}">
+                            <button type="submit">Поиск</button>
+                        </form>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'cart' %}" class="btn-cart">Корзина</a>
+                    <a href="{% url 'favorites' %}" class="btn-favorites">Избранное</a>
+                    <div class="user-menu">
+                        <span class="user-name">{{ user.first_name }}</span>
+                        <ul class="dropdown">
+                            <li><a href="{% url 'profile' %}">Профиль</a></li>
+                            <li><a href="{% url 'logout' %}">Выход</a></li>
+                        </ul>
+                    </div>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn-login">Вход</a>
+                    <a href="{% url 'register' %}" class="btn-register">Регистрация</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>EStore</h3>
+                <p>Интернет-магазин с широким выбором товаров</p>
+            </div>
+            <div class="footer-section">
+                <h4>Помощь</h4>
+                <ul>
+                    <li><a href="#">О магазине</a></li>
+                    <li><a href="#">Контакты</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Информация</h4>
+                <ul>
+                    <li><a href="#">Условия использования</a></li>
+                    <li><a href="#">Политика конфиденциальности</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 EStore. Все права защищены.</p>
+        </div>
+    </footer>
+</body>
+</html>

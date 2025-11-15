@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product.name }} - EStore{% endblock %}
+
+{% block content %}
+<div class="product-detail-container">
+    <div class="product-detail-image">
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+        {% else %}
+            <div class="placeholder">Нет изображения</div>
+        {% endif %}
+    </div>
+
+    <div class="product-detail-info">
+        <h1>{{ product.name }}</h1>
+        
+        <div class="rating-section">
+            {% if product.reviews_count > 0 %}
+                <div class="rating">
+                    <span class="stars">★★★★★</span>
+                    <span class="rating-value">{{ product.average_rating }}/5</span>
+                    <span class="reviews-count">({{ product.reviews_count }} отзывов)</span>
+                </div>
+            {% else %}
+                <p>Нет отзывов</p>
+            {% endif %}
+        </div>
+
+        <p class="price">{{ product.price }} ₽</p>
+
+        <p class="description">{{ product.description }}</p>
+
+        <div class="stock-info {% if product.stock > 0 %}in-stock{% else %}out-of-stock{% endif %}">
+            {% if product.stock > 0 %}
+                <p>В наличии: {{ product.stock }} шт.</p>
+            {% else %}
+                <p>Нет в наличии</p>
+            {% endif %}
+        </div>
+
+        {% if product.stock > 0 %}
+            <form method="post" action="{% url 'add_to_cart' product.pk %}" class="add-to-cart-form">
+                {% csrf_token %}
+                <div class="quantity-selector">
+                    <label for="quantity">Количество:</label>
+                    <input type="number" id="quantity" name="quantity" min="1" max="{{ product.stock }}" value="1">
+                </div>
+                <button type="submit" class="btn-primary">Добавить в корзину</button>
+            </form>
+        {% endif %}
+
+        {% if user.is_authenticated %}
+            <form method="post" action="{% url 'toggle_favorite' product.pk %}" class="favorite-form">
+                {% csrf_token %}
+                <button type="submit" class="btn-favorite {% if is_favorite %}active{% endif %}">
+                    {% if is_favorite %}♥{% else %}♡{% endif %} В избранное
+                </button>
+            </form>
+        {% else %}
+            <p><a href="{% url 'login' %}">Войдите</a>, чтобы добавить в избранное</p>
+        {% endif %}
+    </div>
+</div>
+
+<section class="reviews-section">
+    <div class="reviews-container">
+        <h2>Отзывы</h2>
+
+        {% if user.is_authenticated %}
+            <div class="review-form-section">
+                <h3>{% if user_review %}Обновить отзыв{% else %}Оставить отзыв{% endif %}</h3>
+                <form method="post" class="review-form">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" class="btn-primary">Отправить отзыв</button>
+                </form>
+            </div>
+        {% else %}
+            <p><a href="{% url 'login' %}">Войдите</a>, чтобы оставить отзыв</p>
+        {% endif %}
+
+        <div class="reviews-list">
+            {% if reviews %}
+                {% for review in reviews %}
+                    <div class="review-item">
+                        <div class="review-header">
+                            <strong>{{ review.user.first_name }} {{ review.user.last_name }}</strong>
+                            <span class="rating-stars">★ {{ review.rating }}/5</span>
+                        </div>
+                        <p class="review-date">{{ review.created_at|date:"d.m.Y" }}</p>
+                        <p class="review-text">{{ review.text }}</p>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>Отзывов еще нет</p>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

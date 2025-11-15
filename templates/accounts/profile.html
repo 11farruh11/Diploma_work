@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Профиль - EStore{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+    <h1>Мой профиль</h1>
+
+    <div class="profile-form">
+        <form method="post" novalidate>
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+                <div class="form-group">
+                    {{ field.label_tag }}
+                    {{ field }}
+                    {% if field.errors %}
+                        <ul class="errors">
+                            {% for error in field.errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="btn-primary">Сохранить</button>
+        </form>
+
+        <div class="profile-links">
+            <a href="{% url 'password_change' %}" class="btn-secondary">Изменить пароль</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

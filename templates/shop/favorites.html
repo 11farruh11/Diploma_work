@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Избранное - EStore{% endblock %}
+
+{% block content %}
+<div class="favorites-page">
+    <h1>Избранное</h1>
+
+    {% if favorite_items %}
+        <div class="products-grid">
+            {% for favorite in favorite_items %}
+                <div class="product-card">
+                    {% if favorite.product.image %}
+                        <img src="{{ favorite.product.image.url }}" alt="{{ favorite.product.name }}">
+                    {% else %}
+                        <div class="product-image-placeholder">Нет изображения</div>
+                    {% endif %}
+                    
+                    <div class="product-info">
+                        <h3><a href="{% url 'product_detail' favorite.product.pk %}">{{ favorite.product.name }}</a></h3>
+                        <p class="price">{{ favorite.product.price }} ₽</p>
+                        
+                        <div class="product-actions">
+                            {% if favorite.product.stock > 0 %}
+                                <form method="post" action="{% url 'add_to_cart' favorite.product.pk %}">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="quantity" value="1">
+                                    <button type="submit" class="btn-add-cart">В корзину</button>
+                                </form>
+                            {% endif %}
+                            
+                            <form method="post" action="{% url 'remove_favorite' favorite.pk %}" class="remove-favorite">
+                                {% csrf_token %}
+                                <button type="submit" class="btn-remove">Удалить</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>Ваше избранное пусто</p>
+        <a href="{% url 'categories' %}" class="btn-primary">Начать покупки</a>
+    {% endif %}
+</div>
+{% endblock %}

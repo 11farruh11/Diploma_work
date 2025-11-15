@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Результаты поиска - EStore{% endblock %}
+
+{% block content %}
+<div class="search-page">
+    <h1>Результаты поиска: "{{ query }}"</h1>
+
+    {% if products %}
+        <p>Найдено товаров: {{ products.count }}</p>
+        
+        <div class="products-grid">
+            {% for product in products %}
+                {% include 'shop/product_card.html' %}
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>Товары не найдены по вашему запросу</p>
+        <a href="{% url 'categories' %}" class="btn-primary">Вернуться в каталог</a>
+    {% endif %}
+</div>
+{% endblock %}

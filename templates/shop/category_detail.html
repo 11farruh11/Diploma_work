@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ category.name }} - EStore{% endblock %}
+
+{% block content %}
+<div class="category-detail">
+    <h1>{{ category.name }}</h1>
+    
+    {% if category.description %}
+        <p class="category-description">{{ category.description }}</p>
+    {% endif %}
+
+    <div class="filters-sidebar">
+        <form method="get" class="filters-form">
+            <div class="filter-group">
+                <h3>Цена</h3>
+                <div class="price-filter">
+                    <input type="number" name="price_min" placeholder="От" value="{{ request.GET.price_min }}">
+                    <input type="number" name="price_max" placeholder="До" value="{{ request.GET.price_max }}">
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <h3>Сортировка</h3>
+                <select name="sort">
+                    <option value="-created_at" {% if current_sort == '-created_at' %}selected{% endif %}>Новые первыми</option>
+                    <option value="price" {% if current_sort == 'price' %}selected{% endif %}>Цена: по возрастанию</option>
+                    <option value="-price" {% if current_sort == '-price' %}selected{% endif %}>Цена: по убыванию</option>
+                    <option value="name" {% if current_sort == 'name' %}selected{% endif %}>По названию</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-filter">Применить</button>
+        </form>
+    </div>
+
+    <div class="products-grid">
+        {% for product in products %}
+            {% include 'shop/product_card.html' %}
+        {% empty %}
+            <p>Товары не найдены</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

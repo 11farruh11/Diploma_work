@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная - EStore{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <div class="hero-content">
+        <h1>Добро пожаловать в EStore</h1>
+        <p>Найдите все, что вам нужно в одном месте</p>
+        <a href="{% url 'categories' %}" class="btn-primary">Начать покупки</a>
+    </div>
+</div>
+
+<section class="categories-section">
+    <div class="container">
+        <h2>Категории</h2>
+        <div class="categories-grid">
+            {% for category in categories %}
+                <div class="category-card">
+                    <a href="{% url 'category_detail' category.slug %}">
+                        <h3>{{ category.name }}</h3>
+                        <p>{{ category.products.count }} товаров</p>
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="featured-products">
+    <div class="container">
+        <h2>Популярные товары</h2>
+        <div class="products-grid">
+            {% for product in featured_products %}
+                {% include 'shop/product_card.html' %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

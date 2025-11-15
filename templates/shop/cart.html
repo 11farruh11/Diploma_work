@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Корзина - EStore{% endblock %}
+
+{% block content %}
+<div class="cart-page">
+    <h1>Корзина</h1>
+
+    {% if cart_items %}
+        <div class="cart-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Товар</th>
+                        <th>Цена</th>
+                        <th>Количество</th>
+                        <th>Сумма</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in cart_items %}
+                        <tr>
+                            <td>
+                                <a href="{% url 'product_detail' item.product.pk %}">
+                                    {{ item.product.name }}
+                                </a>
+                            </td>
+                            <td>{{ item.product.price }} ₽</td>
+                            <td>
+                                <form method="post" action="{% url 'update_cart' item.pk %}" class="quantity-form">
+                                    {% csrf_token %}
+                                    <input type="number" name="quantity" min="1" value="{{ item.quantity }}">
+                                    <button type="submit" class="btn-small">Обновить</button>
+                                </form>
+                            </td>
+                            <td>{{ item.total_price }} ₽</td>
+                            <td>
+                                <form method="post" action="{% url 'remove_from_cart' item.pk %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn-danger">Удалить</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="cart-summary">
+            <h3>Итого: {{ total_price }} ₽</h3>
+            <button class="btn-primary btn-large">Оформить заказ</button>
+        </div>
+    {% else %}
+        <p>Ваша корзина пуста</p>
+        <a href="{% url 'categories' %}" class="btn-primary">Продолжить покупки</a>
+    {% endif %}
+</div>
+{% endblock %}
