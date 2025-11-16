@@ -1,27 +1,46 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-# dependencies
-/node_modules
+# === Python / Django ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+env/
+venv/
+ENV/
+pip-log.txt
+.coverage
+.cache
+*.log
 
-# next.js
-/.next/
-/out/
+# === База данных ===
+db.sqlite3
+*.sqlite3
+*.db
 
-# production
-/build
-
-# debug
+# === Node.js / Next.js ===
+node_modules/
+.next/
+.out/
+build/
+dist/
+.env
+.env.local
 npm-debug.log*
 yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
+pnpm-debug.log*
 
-# env files
-.env*
+# === Медиа и статика (не в Git!) ===
+media/
+staticfiles/
+collected_static/
 
-# vercel
-.vercel
+# === Система ===
+.DS_Store
+Thumbs.db
+*.swp
+*~
 
-# typescript
-*.tsbuildinfo
-next-env.d.ts
+# === IDE ===
+.vscode/
+.idea/
+*.sublime-*
